@@ -328,3 +328,29 @@ Negative results stay in. Raw outputs are in [`experiments/`](../experiments/), 
 
   Paired over the same passages, traffic beats each random plan by 0.022–0.036 nats/token (kk) and 0.012–0.036 (ru); all eight 95% bootstrap intervals exclude zero. Traffic is also better in English, so part of the gain is protecting frequently used experts in general. KazMMLU on the 762-question sample is too noisy to separate the plans.
 - **Decision.** The allocation matters: closes the limitation "allocation is not isolated" from the 07b entry. Goes into preprint version 2.
+
+## 2026-12-12 · 11 · Hy-MT3-7B in small GGUF formats
+
+- **Question.** For a 7B translation model, which small GGUF file keeps translation quality in Kazakh, Russian and English: does a lower-bit format hold up, does the calibration language matter, is an importance matrix (imatrix) needed?
+- **Setup.**
+  - Model: [Hy-MT3-7B](https://huggingface.co/tencent/Hy-MT3-7B); files made with llama.cpp from the Q8_0 conversion (ours matches the official one to within 32 bytes in size and in three checked tensor hashes).
+  - Round 1: 200 FLORES-200 devtest sentences, five directions (en→kk, kk→en, en→ru, ru→en, kk→ru), chrF, greedy decoding, one Kaggle T4.
+  - Round 2 (confirmation, rules written before the run): 300 new sentences, same directions; official Q4_K_M and IQ2 against our IQ4_XS and Q3_K_M, each with and without an imatrix from kk+ru Wikipedia. Paired bootstrap, 95% interval; the 100 repeated round-1 outputs came out identical.
+- **Result.** Round 2, mean chrF of the five directions:
+
+| File | Size | chrF | tokens/s |
+|---|---:|---:|---:|
+| Official Q4_K_M | 5.15 GB | 58.13 | 36.9 |
+| IQ4_XS, no imatrix | 4.20 GB | 58.06 | 45.8 |
+| IQ4_XS, imatrix | 4.17 GB | 58.15 | 45.9 |
+| Official IQ2 | 3.87 GB | 57.48 | 31.6 |
+| Q3_K_M, imatrix | 3.79 GB | 58.01 | 37.8 |
+| Q3_K_M, no imatrix | 3.79 GB | 57.98 | 37.9 |
+
+  - IQ4_XS against official Q4_K_M: +0.02 [−0.16, +0.21] (500 sentences: −0.03 [−0.17, +0.12]); the file is 19% smaller and ~24% faster.
+  - Q3_K_M against official IQ2: +0.53 [+0.24, +0.80] (Kazakh directions +0.50 [+0.13, +0.86]) at 2% smaller size.
+  - imatrix on versus off: IQ4_XS +0.09 [−0.08, +0.25], Q3_K_M +0.04 [−0.17, +0.26]; Kazakh directions of IQ4_XS +0.24 [+0.02, +0.47].
+  - No more looping or wrong-language outputs than the official Q4_K_M.
+- **Observations.** In round 1 the calibration language at IQ2 changed nothing (kk+ru against English text: +0.05 [−0.20, +0.31]); the choice of format mattered more than the calibration text.
+- **Decision.** For this model and these three languages, plain IQ4_XS needs no calibration text to match the official Q4_K_M. Limits: one model, FLORES only, chrF only, no human raters, greedy decoding.
+- [Data and numbers](../experiments/11/)

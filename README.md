@@ -175,6 +175,7 @@ A tool that helps a small team compress a large model for its own language on af
 | ✅ — | Calibration language and knowledge (Qwen3.6, 3-bit) | no difference: KazMMLU kk +0.4 [−1.1, +1.8] |
 | ✅ — | Translation English → Kazakh, same size | **+5.5 chrF** [+3.9, +7.1] for the file compressed for kk+ru |
 | ✅ v0.8.2 | `pip install linguasqueeze` | on [PyPI](https://pypi.org/project/linguasqueeze/), published from a version tag by GitHub Actions |
+| ✅ 11 | Hy-MT3-7B in small GGUF formats | IQ4_XS matches the official Q4_K_M (chrF +0.02 [−0.16, +0.21]) in a 19% smaller file; no imatrix needed ([log](https://github.com/s0nakh/linguasqueeze/blob/main/docs/research-log.md#2026-12-12--11--hy-mt3-7b-in-small-gguf-formats)) |
 | ✅ Kaggle | Notebook: compress for your language in one click | [quick start on a free T4](https://www.kaggle.com/code/sophieda/linguasqueeze-quickstart), reproduces `experiments/cli` exactly |
 
 **🚀 Next**

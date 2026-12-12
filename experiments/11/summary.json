@@ -1,0 +1,89 @@
+{
+ "model": "tencent/Hy-MT3-7B",
+ "model_revision": "769b1a2c00af445807aa1b623a43f21549b9feae",
+ "data": "FLORES-200 devtest, 300 sentences not used before x 5 directions (en-kk, kk-en, en-ru, ru-en, kk-ru), greedy decoding, chrF",
+ "files_gb": {
+  "O4": 5.146,
+  "F": 4.168,
+  "F0": 4.205,
+  "O2": 3.868,
+  "E": 3.793,
+  "E0": 3.793
+ },
+ "mean_chrf_avg5": {
+  "O4": 58.13,
+  "F": 58.15,
+  "F0": 58.06,
+  "O2": 57.48,
+  "E": 58.01,
+  "E0": 57.98
+ },
+ "paired_new_300_avg5": {
+  "F-O4": {
+   "diff": 0.02,
+   "ci95": [
+    -0.16,
+    0.21
+   ],
+   "n": 300
+  },
+  "E-O2": {
+   "diff": 0.53,
+   "ci95": [
+    0.24,
+    0.8
+   ],
+   "n": 300
+  },
+  "F-F0": {
+   "diff": 0.09,
+   "ci95": [
+    -0.08,
+    0.25
+   ],
+   "n": 300
+  },
+  "E-E0": {
+   "diff": 0.04,
+   "ci95": [
+    -0.17,
+    0.26
+   ],
+   "n": 300
+  }
+ },
+ "paired_combined_500_avg5": {
+  "F-O4": {
+   "diff": -0.03,
+   "ci95": [
+    -0.17,
+    0.12
+   ],
+   "n": 500
+  },
+  "E-O2": {
+   "diff": 0.49,
+   "ci95": [
+    0.27,
+    0.71
+   ],
+   "n": 500
+  }
+ },
+ "tokens_per_s_T4": {
+  "O4": 36.9,
+  "F": 45.9,
+  "F0": 45.8,
+  "O2": 31.6,
+  "E": 37.8,
+  "E0": 37.9
+ },
+ "legend": {
+  "O4": "official Q4_K_M",
+  "O2": "official IQ2",
+  "F": "IQ4_XS with imatrix (kk+ru Wikipedia)",
+  "F0": "IQ4_XS without imatrix",
+  "E": "Q3_K_M with imatrix",
+  "E0": "Q3_K_M without imatrix"
+ }
+}

@@ -175,6 +175,7 @@ KazMMLU ru:        -1.6 pts
 | ✅ — | Калибрлеу тілі және білім (Qwen3.6, 3 бит) | айырма жоқ: KazMMLU kk +0,4 [−1,1; +1,8] |
 | ✅ — | Ағылшын тілінен қазақ тіліне аударма, өлшемі бірдей | kk+ru-ға қарай сығылған файлда **+5,5 chrF** [+3,9; +7,1] |
 | ✅ v0.8.2 | `pip install linguasqueeze` | [PyPI](https://pypi.org/project/linguasqueeze/)-де, GitHub Actions арқылы нұсқа тегінен жарияланады |
+| ✅ 11 | Hy-MT3-7B шағын GGUF форматтарында | IQ4_XS ресми Q4_K_M-мен тең (chrF +0,02 [−0,16; +0,21]), файл 19% кіші; imatrix қажет емес ([журнал](https://github.com/s0nakh/linguasqueeze/blob/main/docs/research-log.md#2026-12-12--11--hy-mt3-7b-in-small-gguf-formats)) |
 | ✅ Kaggle | Ноутбук: өз тіліңізге бір басумен сығу | [тегін T4-те жылдам бастау](https://www.kaggle.com/code/sophieda/linguasqueeze-quickstart), `experiments/cli`-ді дәлме-дәл қайталайды |
 
 **🚀 Әрі қарай**
